@@ -110,3 +110,15 @@ test('fps 0 is uncapped; step() advances at 60 fps', async () => {
 	assert.equal(h.context.time, 3 * 1000 / 60)
 	h.stop()
 })
+
+test('resize() on the first frame and before pre()', async () => {
+	const calls = []
+	const program = {
+		resize : ({ cols, rows }) => calls.push('resize ' + cols + '×' + rows),
+		pre    : () => calls.push('pre'),
+	}
+	const h = await run(program, { renderer : null, cols : 3, rows : 2, autoStart : false })
+	h.step(3)
+	assert.deepEqual(calls, ['resize 3×2', 'pre', 'pre', 'pre'])
+	h.stop()
+})

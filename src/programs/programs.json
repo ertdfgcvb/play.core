@@ -60,6 +60,12 @@
 		"author": "ertdfgcvb"
 	},
 	{
+		"path": "basics/resize",
+		"title": "Resize",
+		"desc": "Data sized to the grid, reset when the window is resized",
+		"author": "ertdfgcvb"
+	},
+	{
 		"path": "basics/simple_output",
 		"title": "Simple output",
 		"desc": "The smallest program possible?",

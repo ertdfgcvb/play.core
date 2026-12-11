@@ -52,11 +52,16 @@ export async function run(source, options = {}) {
 	let fps = 0
 	let fpsFrames = 0
 	let fpsT = 0
+	let sized = false
 
 	function renderFrame(dt) {
 		const m = renderer.measure()
 
-		if (m.cols != buffer.width || m.rows != buffer.height) buffer.resize(m.cols, m.rows)
+		const changed = m.cols != buffer.width || m.rows != buffer.height
+		if (changed) buffer.resize(m.cols, m.rows)
+		// Also on the first frame, so resize() can size the data before anything else
+		const resized = changed || !sized
+		sized = true
 
 		time += dt
 
@@ -87,6 +92,9 @@ export async function run(source, options = {}) {
 			settings,
 			fps,
 		})
+
+		// Before the events and pre(): data sized to the grid is ready for both
+		if (resized && typeof program.resize == 'function') program.resize(context)
 
 		if (input) {
 			for (const e of input.state.events) {
