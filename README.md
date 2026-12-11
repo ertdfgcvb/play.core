@@ -8,7 +8,7 @@ Core of the live-code [ASCII Playground](https://play.ertdfgcvb.xyz): the progra
 > \
 > Published on **npm** as [`@ertdfgcvb/play`](https://www.npmjs.com/package/@ertdfgcvb/play) (see [Install](#install)).
 
-![Text, grid, live, code, love, play: letters in generated box-drawing frames](text_grid_live_code_love_play.gif)
+![Text, grid, live, code, love, play: letters in generated box-drawing frames](https://raw.githubusercontent.com/ertdfgcvb/play.core/master/text_grid_live_code_love_play.gif)
 
 ## About
 
