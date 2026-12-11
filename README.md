@@ -61,7 +61,8 @@ A program can export three optional functions:
 - `post(context)` is called *once per frame*, after `main`, just before rendering;
   it can be used to draw over the buffer (for example a window overlay).
 
-Plus the event handlers `pointerMove`, `pointerDown`, `pointerUp`, `keyDown` and `keyUp`, called with `(context, event)` at the start of a frame.
+Plus the event handlers `pointerMove`, `pointerDown`, `pointerUp`, `keyDown` and `keyUp`, called with `(context, event)` at the start of a frame,
+and `resize(context)`, called on the first frame and whenever `cols` or `rows` change, before the events and `pre`.
 
 Smallest program possible (with an output):
 
@@ -127,6 +128,7 @@ function main(coord, context) {} // every cell, returns the cell content
 function post(       context) {} // every frame
 
 function pointerDown(context, event) {} // also pointerMove, pointerUp, keyDown, keyUp
+function resize(context) {}             // first frame and when cols or rows change
 ```
 
 `coord` holds the coordinates of the cell; the same object is reused for every cell.
@@ -227,17 +229,14 @@ Without a `main()`, or with `settings.clear : false`, the buffer persists from o
 
 ### Data
 
-Data lives in module variables. Arrays sized to the output are reset when the size changes:
+Data lives in module variables. Arrays sized to the output are reset in `resize()`, called on the first frame and when the size changes:
 
 ```js
 const heat = []
 
-export function pre({ cols, rows }) {
-	if (heat.length != cols * rows) {
-		heat.length = cols * rows
-		heat.fill(0)
-	}
-	// ...
+export function resize({ cols, rows }) {
+	heat.length = cols * rows
+	heat.fill(0)
 }
 
 export function main(coord) {
